@@ -36,6 +36,15 @@ This task took the ToDoListMe app 34.48ms (image 3), used an extra 22% CPU power
 ###### image 4
 ![ToDo - Clear completed to do](https://github.com/KateMorton/todo_optimization/blob/master/completed_todo.JPG)
 
+###### Delete List Item
+The delete action was processed in 27.45ms (image 5) by the ToDoListMe app and 21.05ms (image 6) by the ToDo app a time difference of +23%. CPU usage was 27% and increased from 1.8% to 25.2%, the ToDo app increased CPU usage by 6% a difference of +23% between the two apps. The amount of DOM nodes created in the ToDoListMe app decrease from 1810 to 1670, a difference of 140. The ToDo app still generated more DOM Nodes with an increase of 39.
+
+###### image 5
+![ToDoListMe - DeletE to do](https://github.com/KateMorton/todo_optimization/blob/master/delete_todo_competitor.JPG)
+
+###### image 6
+![ToDo - Delete to do](https://github.com/KateMorton/todo_optimization/blob/master/delete_todo.JPG)
+
 
 
 
