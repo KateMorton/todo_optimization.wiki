@@ -30,6 +30,12 @@ To carry out this functionality it took the ToDoListMe app 44.14ms compared to t
 ###### Marking a List Item as Complete
 This task took the ToDoListMe app 34.48ms (image 3), used an extra 22% CPU power and created and extra 141 DOM nodes. The ToDo app in comparison took 51% quicker at 16.95ms (image 4) and used and extra 6% CPU and created and additional 17 DOM nodes.
 
+###### image 3
+![ToDoListMe - clear completed to do](https://github.com/KateMorton/todo_optimization/blob/master/completed_todo-competitor.JPG)
+
+###### image 4
+![ToDo - Clear completed to do](https://github.com/KateMorton/todo_optimization/blob/master/completed_todo.JPG)
+
 
 
 
