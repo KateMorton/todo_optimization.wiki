@@ -9,12 +9,21 @@ it('should show entries on start-up', function () {
    expect(view.render).toHaveBeenCalledWith('showEntries', [todo]);
 });
 ```
-##### Testing for: Showing all active entries.
+##### Testing for: Showing only all active entries.
 ```
 it('should show active entries', function () {
    var todo = {title: 'my todo'};
    setUpModel([todo]);
    subject.showActive();
+   expect(view.render).toHaveBeenCalledWith('showEntries', [todo]);
+});
+```
+##### Testing for: Showing only all completed entries.
+```
+it('should show completed entries', function () {
+   var todo = {title: 'my todo'};
+   setUpModel([todo]);
+   subject.showCompleted();
    expect(view.render).toHaveBeenCalledWith('showEntries', [todo]);
 });
 ```
