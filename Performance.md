@@ -14,9 +14,9 @@ The first test consists of testing actions carried out on the app which are the 
 * Deleting a list item
 * Clearing all completed list items.
 
-###### Full App Load
+##### Full App Load
 ToDoListMe loaded in 1.01 seconds, this compare to the ToDo app this is 9 times slower than the ToDo app which loaded in 109ms. The main cause of the delay is the use of the jQuery cdn. At this stage the ToDoListMe app is using 5.8MB of memory, 70% more than the ToDo app at 3.4MB.
-###### Add a New List Item
+##### Add a New List Item
 To carry out this functionality it took the ToDoListMe app 49.54ms (image 1) compared to the 12.89ms (image 2) of the ToDo app. CPU usage increased from 2% to 18% and an extra 152 DOM nodes were created. The ToDo app used and extra 2% of CPU power and created and additional 55 DOM nodes to fulfil the same action.
 
 ###### image 1
@@ -25,9 +25,9 @@ To carry out this functionality it took the ToDoListMe app 49.54ms (image 1) com
 ###### image 2
 ![ToDo - Add to do](https://github.com/KateMorton/todo_optimization/blob/master/add_todo.JPG)
 
-###### Edit a List Item
+##### Edit a List Item
 To carry out this functionality it took the ToDoListMe app 44.14ms compared to the 13.97ms of the ToDo app. CPU usage increased from 1.9% to 23% and the amount of DOM nodes increased from 1656 to 1820 a total increase of 164 nodes, a 9% increase. The ToDo app used and extra 4% of CPU power and created and additional 18 DOM nodes, 301 increase to 319 (a 6% increase) to fulfil the same action.
-###### Marking a List Item as Complete
+##### Marking a List Item as Complete
 This task took the ToDoListMe app 34.48ms (image 3), used an extra 22% CPU power and created and extra 141 DOM nodes. The ToDo app in comparison took 51% quicker at 16.95ms (image 4) and used and extra 6% CPU and created and additional 17 DOM nodes.
 
 ###### image 3
@@ -36,7 +36,7 @@ This task took the ToDoListMe app 34.48ms (image 3), used an extra 22% CPU power
 ###### image 4
 ![ToDo - Clear completed to do](https://github.com/KateMorton/todo_optimization/blob/master/completed_todo.JPG)
 
-###### Delete List Item
+##### Delete List Item
 The delete action was processed in 27.45ms (image 5) by the ToDoListMe app and 21.05ms (image 6) by the ToDo app a time difference of +23%. CPU usage was 27% and increased from 1.8% to 25.2%, the ToDo app increased CPU usage by 6% a difference of +23% between the two apps. The amount of DOM nodes created in the ToDoListMe app decrease from 1810 to 1670, a difference of 140. The ToDo app still generated more DOM Nodes with an increase of 39.
 
 ###### image 5
@@ -44,6 +44,16 @@ The delete action was processed in 27.45ms (image 5) by the ToDoListMe app and 2
 
 ###### image 6
 ![ToDo - Delete to do](https://github.com/KateMorton/todo_optimization/blob/master/delete_todo.JPG)
+
+##### Clearing All Completed List Items
+The time to process this task was 34.38ms for the ToDoListMe app, using an additional 13% CPU power and creating 24 DOM nodes. In comparison the ToDo app took 21.08ms an additional 1% CPU power and created 34 DOM nodes.
+
+#### Google Lighthouse Analysis
+Next the two app were run through the Google Lighthouse analysis tool. This revealed that the ToDoListMe app was running at 90% performance and 88% best practices. This compares to the ToDo app which returned 100% performance and also 88% best practices. 
+The Lighthouse report highlighted opportunities to improve performance in the ToDoListMe app such as deferring all non-critical JS/styles, minifying JavaScript files, deferring unused CSS and using the next generation of image formats such as JPEG 2000.
+##### Summary
+The ToDo app performs well against the ToDoListMe app as it avoids the use of CDN to provide fonts or links to JavaScript libraries such as jQuery, the ToDo also does not use image files, which could potentially slow down page loading. 
+
 
 
 
