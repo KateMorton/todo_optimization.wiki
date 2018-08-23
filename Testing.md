@@ -55,3 +55,17 @@ it('should toggle all todos to completed', function () {
    expect(model.read).toHaveBeenCalled()			
 });
 ```
+##### Testing for: View to be updated after ToggleAll.
+```
+it('should update the view', function () {
+   var todo = {id: 42, title: 'my todo', completed: false};
+   setUpModel([todo]);
+   subject.setView('');
+   subject._updateCount();
+   expect(view.render).toHaveBeenCalledWith('updateElementCount', 1);
+   expect(view.render).toHaveBeenCalledWith('clearCompletedButton', {
+      completed: 0,
+      visible: false
+   });
+});
+```
