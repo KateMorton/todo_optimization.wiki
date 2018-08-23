@@ -14,3 +14,9 @@ The first test consists of testing actions carried out on the app which are the 
 * Deleting a list item
 * Clearing all completed list items.
 
+###### Full App Load
+ToDoListMe loaded in 1.01 seconds, this compare to the ToDo app this is 9 times slower than the ToDo app which loaded in 109ms. The main cause of the delay is the use of the jQuery cdn. At this stage the ToDoListMe app is using 5.8MB of memory, 70% more than the ToDo app at 3.4MB.
+###### Add a New List Item
+To carry out this functionality it took the ToDoListMe app 49.54ms (image 1) compared to the 12.89ms (image 2) of the ToDo app. CPU usage increased from 2% to 18% and an extra 152 DOM nodes were created. The ToDo app used and extra 2% of CPU power and created and additional 55 DOM nodes to fulfil the same action.
+
+
