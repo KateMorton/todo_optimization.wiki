@@ -4,8 +4,17 @@ The following tests were added to ControllerSpec.js:
 ```
 it('should show entries on start-up', function () {
    var todo = {title: 'my todo'};
-      setUpModel([todo]);
-      subject.showAll();
-      expect(view.render).toHaveBeenCalledWith('showEntries', [todo]);
+   setUpModel([todo]);
+   subject.showAll();
+   expect(view.render).toHaveBeenCalledWith('showEntries', [todo]);
+});
+```
+##### Testing for: Showing all active entries.
+```
+it('should show active entries', function () {
+   var todo = {title: 'my todo'};
+   setUpModel([todo]);
+   subject.showActive();
+   expect(view.render).toHaveBeenCalledWith('showEntries', [todo]);
 });
 ```
