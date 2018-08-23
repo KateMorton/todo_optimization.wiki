@@ -55,7 +55,7 @@ it('should toggle all todos to completed', function () {
    expect(model.read).toHaveBeenCalled()			
 });
 ```
-##### Testing for: View to be updated after ToggleAll.
+##### Testing for: View to be updated after toggleAll.
 ```
 it('should update the view', function () {
    var todo = {id: 42, title: 'my todo', completed: false};
@@ -67,5 +67,15 @@ it('should update the view', function () {
       completed: 0,
       visible: false
    });
+});
+```
+##### Testing for: Adding a new todo to the model.
+```
+it('should add a new todo to the model', function () {
+   var todo = {title: 'my todo'};
+   setUpModel([todo]);
+   subject.setView('');
+   subject.addItem('my todo');
+   expect(model.create).toHaveBeenCalled();
 });
 ```
