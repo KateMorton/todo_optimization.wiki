@@ -29,10 +29,29 @@ it('should show completed entries', function () {
 ```
 ##### Testing for: "All" filter should be highlighted by default.
 ```
-it('should highlight "All" filter by default', function () {
+it('should highlight "All" filter button by default', function () {
    var todo = {title: 'my todo'};
    setUpModel([todo]);
    subject._updateFilterState('');
    expect(view.render).toHaveBeenCalledWith('setFilter', '');
+});
+```
+##### Testing for: "Active" filter button highlighted in Active view.
+```
+it('should highlight "Active" filter when switching to active view', function () {
+   var todo = {title: 'my todo'};
+   setUpModel([todo]);
+   subject._updateFilterState('Active');
+   expect(view.render).toHaveBeenCalledWith('setFilter', 'Active');
+});
+```
+##### Testing for: Toggling all todo's to complete
+```
+it('should toggle all todos to completed', function () {
+   var todo = {id: 42, title: 'my todo', completed: false};
+   setUpModel([todo]);
+   subject.setView('');
+   subject.toggleAll(true);
+   expect(model.read).toHaveBeenCalled()			
 });
 ```
