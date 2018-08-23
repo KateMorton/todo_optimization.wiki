@@ -74,5 +74,127 @@ while(dupId){
    }
 }
 ```
+### Optimisation
+
+The following sections of code were re-written to be more efficient:
+##### With-in file model.js
+###### original code
+```
+this.storage.findAll(function (data) {
+   data.forEach(function (todo) {
+     if (todo.completed) {
+        todos.completed++;
+      } else {
+         todos.active++;
+      }
+      todos.total++;
+   });
+   callback(todos);
+});
+```
+###### updated code
+```
+this.storage.findAll(function (data) {
+   data.forEach(function (todo) {
+      todo.completed ? todos.completed++ : todos.active++
+      todos.total++;
+   });
+   callback(todos);
+});
+```
+##### With-in file store.js
+###### original code
+```
+Store.prototype.remove = function (id, callback) {
+   var data = JSON.parse(localStorage[this._dbName]);
+   var todos = data.todos;
+   var todoId;
+		
+   for (var i = 0; i < todos.length; i++) {
+      if (todos[i].id == id) {
+         todoId = todos[i].id;
+      }
+   }
+
+   for (var i = 0; i < todos.length; i++) {
+      if (todos[i].id == todoId) {
+         todos.splice(i, 1);
+     }
+   }
+
+   localStorage[this._dbName] = JSON.stringify(data);
+   callback.call(this, todos);	
+};
+```
+###### updated code
+```
+Store.prototype.remove = function (id, callback) {
+   var data = JSON.parse(localStorage[this._dbName]);
+   var todos = data.todos;
+				
+   for(var i = 0; i < todos.length; i++){
+      if(todos[i].id == id){
+         todos.splice(i, 1);
+      }
+   }
+
+   localStorage[this._dbName] = JSON.stringify(data);
+   callback.call(this, todos);
+};
+```
+##### With-in file template.js
+###### original code
+```
+Template.prototype.show = function (data) {
+   var i, l;
+   var view = '';
+
+   for (i = 0, l = data.length; i < l; i++) {
+      var template = this.defaultTemplate;
+      var completed = '';
+      var checked = '';
+
+      if (data[i].completed) {
+         completed = 'completed';
+         checked = 'checked';
+      }
+
+      template = template.replace('{{id}}', data[i].id);
+      template = template.replace('{{title}}', escape(data[i].title));
+      template = template.replace('{{completed}}', completed);
+      template = template.replace('{{checked}}', checked);
+
+      view = view + template;
+   }
+   return view;
+};
+```
+###### updated code
+```
+Template.prototype.show = function (data) {
+   var view = '';
+
+   for (var i = 0; i < data.length; i++) {
+      var template = this.defaultTemplate;
+      var completed = '';
+      var checked = '';
+
+      if (data[i].completed) {
+         completed = 'completed';
+         checked = 'checked';
+      }
+
+      template = template.replace('{{id}}', data[i].id);
+      template = template.replace('{{title}}', escape(data[i].title));
+      template = template.replace('{{completed}}', completed);
+      template = template.replace('{{checked}}', checked);
+
+      view = view + template;
+   }
+   return view;
+};
+```
+
+
 
 
