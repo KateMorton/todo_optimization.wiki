@@ -79,3 +79,13 @@ it('should add a new todo to the model', function () {
    expect(model.create).toHaveBeenCalled();
 });
 ```
+#### Testing for: Removing a todo from the model.
+```
+it('should remove an entry from the model', function () {
+   var todo = {id: 42, title: 'my todo', completed: false};
+      setUpModel([todo]);
+      subject.setView('');
+      subject.removeItem(42);
+      expect(model.remove).toHaveBeenCalled();
+});
+```
