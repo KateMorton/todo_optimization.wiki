@@ -19,6 +19,7 @@ ToDoListMe loaded in 1.01 seconds, this compare to the ToDo app this is 9 times 
 ###### Add a New List Item
 To carry out this functionality it took the ToDoListMe app 49.54ms (image 1) compared to the 12.89ms (image 2) of the ToDo app. CPU usage increased from 2% to 18% and an extra 152 DOM nodes were created. The ToDo app used and extra 2% of CPU power and created and additional 55 DOM nodes to fulfil the same action.
 ![TodoListMe - Add to do](https://github.com/KateMorton/todo_optimization/blob/master/add_todo_competitor.JPG)
+
 ![ToDo - Add to do](https://github.com/KateMorton/todo_optimization/blob/master/add_todo.JPG)
 
 
