@@ -72,7 +72,7 @@ ToDo
 * Apps short_name will be truncated when displayed on home screen.
 
 ##### Summary
-The ToDo app performs well against the ToDoListMe app as it avoids the use of CDN to provide fonts or links to JavaScript libraries such as jQuery, the ToDo also does not use image files, which could potentially slow down page loading. 
+The ToDo app performs well against the ToDoListMe app as it avoids the use of external resources to provide fonts or JavaScript libraries such as jQuery, the ToDo also does not use image files, which could potentially slow down page loading. 
 
 
 
