@@ -50,7 +50,27 @@ The time to process this task was 34.38ms for the ToDoListMe app, using an addit
 
 #### Google Lighthouse Analysis
 Next the two app were run through the Google Lighthouse analysis tool. This revealed that the ToDoListMe app was running at 90% performance and 88% best practices. This compares to the ToDo app which returned 100% performance and also 88% best practices. 
-The Lighthouse report highlighted opportunities to improve performance in the ToDoListMe app such as deferring all non-critical JS/styles, minifying JavaScript files, deferring unused CSS and using the next generation of image formats such as JPEG 2000.
+The Lighthouse report highlighted opportunities to improve performance in the ToDoListMe app such as deferring all non-critical JS/styles, minifying JavaScript files, deferring unused CSS and using the next generation of image formats such as JPEG 2000. No opportunities were recommended for the ToDo app
+
+The diagnostics report also featured some other areas for improvement for the ToDoListMe app. 
+* Using a more efficient cache policy (increasing the life time on app static assets), no action was required for the ToDo app.
+* Reducing the length of request chains, the longest chain taking 420.2ms over two requests, totalling 155.5KB required to download the resource. In comparison the ToDo apps longest chain was 143.9ms over two requests totalling 0.4KB required.
+ToDoListMe passed 16 audits with recommendations to:
+* Defer offscreen images until critical resources have finished, referring specifically to the tick.png image file.
+* Avoid enormous network payloads by reducing file sizes, compressing text and images and minifying code files.
+* Deliver smaller JS payloads to help reduce JavaScript boot-up time and minimize main thread work.
+
+ToDo passed 20 audits with no significant recommendations.
+##### Best Practices
+
+ToDoListMe scored 88% for Best Practices with two warnings highlighted.
+* jQuery version 2.2.4 has known security vulnerabilities.
+* Apps short_name will be truncated when displayed on home screen.
+
+ToDo 
+
+* Apps short_name will be truncated when displayed on home screen.
+
 ##### Summary
 The ToDo app performs well against the ToDoListMe app as it avoids the use of CDN to provide fonts or links to JavaScript libraries such as jQuery, the ToDo also does not use image files, which could potentially slow down page loading. 
 
