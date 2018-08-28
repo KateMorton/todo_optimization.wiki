@@ -67,7 +67,7 @@ ToDoListMe scored 88% for Best Practices with two warnings highlighted.
 * jQuery version 2.2.4 has known security vulnerabilities.
 * Apps short_name will be truncated when displayed on home screen.
 
-ToDo 
+ToDo scored 95% for Best Practices with one warning highlighted.
 
 * Apps short_name will be truncated when displayed on home screen.
 
