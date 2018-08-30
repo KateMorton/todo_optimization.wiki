@@ -127,7 +127,7 @@ Store.prototype.remove = function (id, callback) {
    callback.call(this, todos);	
 };
 ```
-The first for loop has been removed as it is not required to loop through the todos list to find the matching id and assign it to the todoId variable. The id parameter in the argument can be used directly to check if the id exists in the todos list.
+The first `for` loop has been removed as it is not required to loop through the todos list to find the matching id and assign it to the `todoId` variable. The `id` parameter in the argument can be used directly to check if the id exists in the todos list.
 ###### updated code
 ```
 Store.prototype.remove = function (id, callback) {
@@ -171,7 +171,7 @@ Template.prototype.show = function (data) {
    return view;
 };
 ```
-It is unnecessary to assign data.length to a variable, subsequently the variable l is not required. It is also unnecessary to declare the variable i outwith the for loop, it is preferable to declare it locally with in the loop parentheses. 
+It is unnecessary to assign `data.length` to a variable, subsequently the variable `l` is not required. It is also unnecessary to declare the variable `i` outwith the for loop, it is preferable to declare it locally with in the loop parentheses. 
 ###### updated code
 ```
 Template.prototype.show = function (data) {
