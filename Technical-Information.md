@@ -12,3 +12,26 @@ Along side `model.js`, `view.js` and `controller.js` there are additional files:
 * `template.js` provides the view layout for each list item in the ToDo app and displays the *item count* tally and *clear completed* button if required.
 * `helper.js` sets up the functions required for `view.js` to interact and manipulate the DOM. 
 * `app.js` sets up the ToDo list, creates a new ToDo object and sets the view.
+
+### Detailed Breakdown
+#### Model
+###### store.js
+
+* Create a new local storage object, will create an empty collection if no collection already exists. Takes parameters, name as a string and callback as a function.
+```
+function Store(name, callback) {
+   callback = callback || function () {};
+
+   this._dbName = name;
+
+   if (!localStorage[name]) {
+     var data = {
+            todos: []
+	};
+
+      localStorage[name] = JSON.stringify(data);
+   }
+
+   callback.call(this, JSON.parse(localStorage[name]));
+}
+```
