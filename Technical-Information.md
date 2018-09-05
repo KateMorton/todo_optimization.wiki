@@ -17,7 +17,7 @@ Along side `model.js`, `view.js` and `controller.js` there are additional files:
 #### Model
 ###### store.js
 
-* Create a new local storage object, will create an empty collection if no collection already exists. Takes parameters, name as a string and callback as a function.
+* Create a new local storage object, will create an empty list collection if no collection already exists. Takes parameters, _name_ as a `string` and _callback_ as a `function`.
 ```
 function Store(name, callback) {
    callback = callback || function () {};
@@ -34,4 +34,23 @@ function Store(name, callback) {
 
    callback.call(this, JSON.parse(localStorage[name]));
 }
+```
+* Find a list item based on a query. Takes parameters _query_ as an list item `object` _callback_ as a `function`. The callback function will trigger when the query has been completed.
+```
+Store.prototype.find = function (query, callback) {
+   if (!callback) {
+      return;
+   }
+
+   var todos = JSON.parse(localStorage[this._dbName]).todos;
+
+   callback.call(this, todos.filter(function (todo) {
+      for (var q in query) {
+         if (query[q] !== todo[q]) {
+	    return false;
+	 }
+      }
+      return true;
+   }));
+};
 ```
