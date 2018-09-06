@@ -1,4 +1,3 @@
-#### Model Category
 ###### store.js
 
 _Store Object_
