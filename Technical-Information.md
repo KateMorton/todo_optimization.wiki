@@ -17,7 +17,7 @@ Along side `model.js`, `view.js` and `controller.js` there are additional files:
 #### Model
 ###### store.js
 
-_Storage Object_
+_Store Object_
 
 * Create a new local storage object, will create an empty list collection if no collection already exists. Takes parameters, _name_ as a `string` and _callback_ as a `function`.
 ```
@@ -37,7 +37,7 @@ function Store(name, callback) {
    callback.call(this, JSON.parse(localStorage[name]));
 }
 ```
-_Find Function_
+_find function_
 
 * Find a list item based on a query. Takes parameters _query_ as an list item `object` _callback_ as a `function`. The callback function will trigger when the query has been completed. Returns true if a match is found.
 ```
@@ -58,12 +58,68 @@ Store.prototype.find = function (query, callback) {
    }));
 };
 ```
-_Find All Function_
+_findAll function_
 
-* Retrieve all data from the database. Takes one parameter as a callback function.
+* Retrieve all data from the database. Takes one parameter _callback_ as a `function`.
 ```
 Store.prototype.findAll = function (callback) {
    callback = callback || function () {};
    callback.call(this, JSON.parse(localStorage[this._dbName]).todos);
 };
 ```
+_save function_
+* Save or update a list item to the database. If item does not already exist a new item will be created. If item already exists it will be updated. Takes parameters _updateData_ as an `object`, _callback_ as a `function` and _id_ as a `number`.
+```
+Store.prototype.save = function (updateData, callback, id) {
+   var data = JSON.parse(localStorage[this._dbName]);
+   var todos = data.todos;
+
+   callback = callback || function () {};
+
+   // Generate an ID
+   var newId = ""; 
+   var dupId = true;
+   var charset = "0123456789";
+  
+   while(dupId){   
+      for (var i = 0; i < 6; i++) {
+         newId += charset.charAt(Math.floor(Math.random() * charset.length));
+      }
+
+      //if no items already on list set dupId to false
+      if(todos.length === 0){
+         dupId = false;
+      };
+		
+       //check id not already in use
+       for (var i = 0; i < todos.length; i++) {
+          newId === todos[i].id ? (dupId = true) : (dupId = false);
+       }
+   }
+
+   // If an ID was actually given, find the item and update each property
+   if (id) {
+      for (var i = 0; i < todos.length; i++) {
+         if (todos[i].id === id) {
+            for (var key in updateData) {
+	       todos[i][key] = updateData[key];
+            }
+            break;
+         }
+       }
+
+       localStorage[this._dbName] = JSON.stringify(data);
+       callback.call(this, todos);
+
+    } else {
+
+      // Assign an ID
+       updateData.id = parseInt(newId);
+    
+       todos.push(updateData);
+      localStorage[this._dbName] = JSON.stringify(data);
+      callback.call(this, [updateData]);
+    }
+};
+```
+
