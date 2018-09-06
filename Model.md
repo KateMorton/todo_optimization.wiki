@@ -156,3 +156,23 @@ Model.prototype.create = function (title, callback) {
     this.storage.save(newItem, callback);
 };
 ```
+_read function_
+* Return a model held in storage. If no query is give all data will be returned, if a `string` or `number` is given it will be used as an id to find the model. An `object` can also be used as a query. Takes parameters _query_ as a `string`, `number` or `object` and _callback_ as a `function`. Uses storage functions `findAll()` and `find` to query the database.
+```
+Model.prototype.read = function (query, callback) {
+   var queryType = typeof query;
+   callback = callback || function () {};
+
+   if (queryType === 'function') {
+      callback = query;
+      return this.storage.findAll(callback);
+    } else if (queryType === 'string' || queryType === 'number') {
+      query = parseInt(query, 10);
+      this.storage.find({ id: query }, callback);
+    } else {
+      this.storage.find(query, callback);
+    }
+};
+```
+_update function_
+* 
