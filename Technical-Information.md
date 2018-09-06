@@ -140,12 +140,37 @@ Store.prototype.remove = function (id, callback) {
 };
 ```
 _drop function_
-* Drop all storage and start from fresh. Takes parameter _callback_ as a function.
+* Drop all storage and start from fresh. Takes parameter _callback_ as a `function`.
 ```
 Store.prototype.drop = function (callback) {
    var data = {todos: []};
    localStorage[this._dbName] = JSON.stringify(data);
    callback.call(this, data.todos);
+};
+```
+###### model.js
+
+_Model Object_
+* create a new model object and link with storage. Takes one parameter _storage_ as an `object.
+```
+function Model(storage) {
+   this.storage = storage;
+}
+```
+
+_create function_
+* Create a new todo model. Takes parameters _title_ (the todo list item) as a `string` and _callback_ as a `function` to be triggered with-in the storage `save()` function once the model is created.
+```
+Model.prototype.create = function (title, callback) {
+   title = title || '';
+   callback = callback || function () {};
+
+   var newItem = {
+      title: title.trim(),
+      completed: false
+   };
+
+    this.storage.save(newItem, callback);
 };
 ```
 
