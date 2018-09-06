@@ -14,7 +14,7 @@ Along side `model.js`, `view.js` and `controller.js` there are additional files:
 * `app.js` sets up the ToDo list, creates a new ToDo object and sets the view.
 
 ### Detailed Breakdown
-#### Model
+#### Model Category
 ###### store.js
 
 _Store Object_
@@ -122,4 +122,31 @@ Store.prototype.save = function (updateData, callback, id) {
     }
 };
 ```
+_remove function_
+* remove and item from store based on its id. Takes paramters _id_ as a `number` and _callback_ as a `function`.
+```
+Store.prototype.remove = function (id, callback) {
+   var data = JSON.parse(localStorage[this._dbName]);
+   var todos = data.todos;
+				
+   for(var i = 0; i < todos.length; i++){
+      if(todos[i].id == id){
+         todos.splice(i, 1);
+      }
+   }
+
+    localStorage[this._dbName] = JSON.stringify(data);
+    callback.call(this, todos);
+};
+```
+_drop function_
+* Drop all storage and start from fresh. Takes parameter _callback_ as a function.
+```
+Store.prototype.drop = function (callback) {
+   var data = {todos: []};
+   localStorage[this._dbName] = JSON.stringify(data);
+   callback.call(this, data.todos);
+};
+```
+
 
