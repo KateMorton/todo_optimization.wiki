@@ -16,4 +16,5 @@ Along side `model.js`, `view.js` and `controller.js` there are additional files:
 ### Detailed Breakdown
 ##### [Model Category](https://github.com/KateMorton/todo_optimization/wiki/Model)
 ##### [View Category](https://github.com/KateMorton/todo_optimization/wiki/View)
+##### [Controller Category](https://github.com/KateMorton/todo_optimization/wiki/Controller)
 
