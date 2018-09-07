@@ -1,3 +1,4 @@
+***
 ###### **store.js**
 ***
 
@@ -133,6 +134,7 @@ Store.prototype.drop = function (callback) {
    callback.call(this, data.todos);
 };
 ```
+***
 ###### **model.js**
 ***
 
