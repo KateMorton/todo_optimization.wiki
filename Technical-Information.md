@@ -11,7 +11,7 @@ Along side `model.js`, `view.js` and `controller.js` there are additional files:
 * `store.js` sets up the local storage and has functions which are called within the functions contained in `model.js`. 
 * `template.js` provides the view layout for each list item in the ToDo app and displays the *item count* tally and *clear completed* button if required.
 * `helper.js` sets up the functions required for `view.js` to interact and manipulate the DOM. 
-* `app.js` sets up the ToDo list, creates a new ToDo object and sets the view.
+* `app.js` sets up the ToDo list, creates a new ToDo object and sets the initial view.
 
 ### Detailed Breakdown
 ##### [Model Category](https://github.com/KateMorton/todo_optimization/wiki/Model)
