@@ -188,3 +188,31 @@ Model.prototype.remove = function (id, callback) {
    this.storage.remove(id, callback);
 };
 ```
+_removeAll function_
+* Removes all data from storage by calling the `storage.drop()` function. Takes parameter _callback_ as a `function` which is fed into `storage.drop()`. 
+```
+Model.prototype.removeAll = function (callback) {
+   this.storage.drop(callback);
+};
+```
+_get_count function_
+* Returns a count of all the list items. Takes parameter _callback_ as a function. Call the `storage.findAll()` function.
+```
+Model.prototype.getCount = function (callback) {
+   var todos = {
+           active: 0,
+	   completed: 0,
+	   total: 0
+	};
+
+   this.storage.findAll(function (data) {
+      data.forEach(function (todo) {
+				
+         todo.completed ? todos.completed++ : todos.active++
+
+	  todos.total++;
+      });
+      callback(todos); 
+   });
+}
+```
