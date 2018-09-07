@@ -1,4 +1,4 @@
-###### store.js
+###### **store.js**
 
 _Store Object_
 
@@ -131,7 +131,7 @@ Store.prototype.drop = function (callback) {
    callback.call(this, data.todos);
 };
 ```
-###### model.js
+###### **model.js**
 
 _Model Object_
 * create a new model object and link with storage. Takes one parameter _storage_ as an `object.
