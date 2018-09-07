@@ -175,4 +175,16 @@ Model.prototype.read = function (query, callback) {
 };
 ```
 _update function_
-* 
+* Update model by calling the `storage.save()` function. Takes parameters _id_ as a `number`, _data_ as an `object` and _callback_ as a `function`. These parameters are fed into the parameters of the `storage.save()` function.
+```
+Model.prototype.update = function (id, data, callback) {
+   this.storage.save(data, callback, id);
+};
+```
+_remove function_
+* Remove a model from storage by calling the `storage.remove()` function. Takes parameters _id_ as a `number` and _callback_ as a `function` which are fed into the `storage.remove()` function.
+```
+Model.prototype.remove = function (id, callback) {
+   this.storage.remove(id, callback);
+};
+```
