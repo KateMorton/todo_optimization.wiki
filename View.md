@@ -33,7 +33,7 @@ var escape = function (string) {
 };
 ```
 _Template object_
-* Sets up the default template to display the list items, with a delete buttons. Each list item has a `data-id` attribute, a `class` to set display based on whether the item is completed or not and a `check-box` to toggle between completed and not completed.
+* Sets up the default template to display the list items, with a delete button. Each list item has a `data-id` attribute, a `class` to set display based on whether the item is completed or not and a `check-box` to toggle between completed and not completed.
 ```
 function Template() {
    this.defaultTemplate
