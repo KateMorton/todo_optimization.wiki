@@ -148,7 +148,7 @@ function Model(storage) {
 ```
 
 _create function_
-* Create a new todo model. Takes parameters _title_ (the todo list item) as a `string` and _callback_ as a `function` to be triggered with-in the storage `save()` function once the model is created.
+* Create a new todo model with values, _title_ and _completed_. Takes parameters _title_ (the todo list item) as a `string` and _callback_ as a `function` to be triggered with-in the storage `save()` function once the model is created.
 ```
 Model.prototype.create = function (title, callback) {
    title = title || '';
