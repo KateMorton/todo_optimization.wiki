@@ -75,5 +75,15 @@ for (var i = 0; i < data.length; i++) {
    return view;
 };
 ```
+_itemCounter function_
+* Display the total number of active list items stored. Takes parameter _activeTodos_ as a number and returns a string containing the count.
+```
+Template.prototype.itemCounter = function (activeTodos) {
+   var plural = activeTodos === 1 ? '' : 's';
+
+   return '<strong>' + activeTodos + '</strong> item' + plural + ' left';
+};
+```
+_clearCompletedButton_
 
 
