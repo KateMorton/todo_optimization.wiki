@@ -22,7 +22,7 @@ var escapeHtmlChar = function (chr) {
 ```
 
 _escape function_
-* Checks the user input string for unescaped characters and replaces with the escaped versions if any are present. Takes parameter _string_ as a string.
+* Checks the user input string for unescaped characters and replaces with the escaped versions if any are present. Takes parameter _string_ as a string. Returns the escaped string
 ```
 var reUnescapedHtml = /[&<>"'`]/g; //regex pattern to check for unescaped characters.
 var reHasUnescapedHtml = new RegExp(reUnescapedHtml.source); 
@@ -47,5 +47,33 @@ function Template() {
 }
 ```
 _show function_
-*
+* Loop through the data and create a `<li>` template for each item on the list, inserting the required values from each item object into the corresponding template fields. Takes parameter _data_ as an `object` and returns the view as a `string` containing the `<li>` HTML element.
+
+```
+Template.prototype.show = function (data) {
+		
+var view = '';
+
+for (var i = 0; i < data.length; i++) {
+   var template = this.defaultTemplate;
+   var completed = '';
+   var checked = '';
+
+   if (data[i].completed) {
+      completed = 'completed';
+      checked = 'checked';
+   }
+
+   template = template.replace('{{id}}', data[i].id);
+   template = template.replace('{{title}}', escape(data[i].title));
+   template = template.replace('{{completed}}', completed);
+   template = template.replace('{{checked}}', checked);
+
+    view = view + template;
+   }
+
+   return view;
+};
+```
+
 
