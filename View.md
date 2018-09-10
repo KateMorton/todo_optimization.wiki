@@ -32,3 +32,20 @@ var escape = function (string) {
    : string;
 };
 ```
+_Template object_
+* Sets up the default template to display the list items, with a delete buttons. Each list item has a `data-id` attribute, a `class` to set display based on whether the item is completed or not and a `check-box` to toggle between completed and not completed.
+```
+function Template() {
+   this.defaultTemplate
+   = '<li data-id="{{id}}" class="{{completed}}">'
+   + '<div class="view">'
+   + '<input class="toggle" type="checkbox" {{checked}}>'
+   + '<label>{{title}}</label>'
+   + '<button class="destroy"></button>'
+   + '</div>'
+   + '</li>';
+}
+```
+_show function_
+*
+
