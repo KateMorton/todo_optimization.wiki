@@ -85,5 +85,15 @@ Template.prototype.itemCounter = function (activeTodos) {
 };
 ```
 _clearCompletedButton_
+* Update text with in the _clear completed button_. Sets text to _cLear completed_ if there are one or more completed todos or sets text to and empty string if no todo are completed. Takes parameter _completedTodos_ as a `type` and returns a `string`.
+```
+Template.prototype.clearCompletedButton = function (completedTodos) {
+   if (completedTodos > 0) {
+      return 'Clear completed';
+   } else {
+      return '';
+   }
+};
+```
 
 
