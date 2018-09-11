@@ -149,6 +149,9 @@ window.$parent = function (element, tagName) {
    return window.$parent(element.parentNode, tagName);
 };
 ```
+***
+###### view.js
+***
 
 
 
