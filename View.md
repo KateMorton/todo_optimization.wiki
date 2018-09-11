@@ -98,8 +98,8 @@ Template.prototype.clearCompletedButton = function (completedTodos) {
 ***
 ###### helper.js
 ***
-_window.qs and window.qsa functions _
-* Get an element by its css selector. Takes parameters _selector_ (the css selector required) and _scope_(the location of the css selector). Returns the css selector.
+_window.qs and window.qsa functions_
+* Get an element by its css selector. Takes parameters _selector_ (the css selector required) and _scope_ (the location of the css selector). Returns the css selector.
 ```
 window.qs = function (selector, scope) {
    return (scope || document).querySelector(selector);
