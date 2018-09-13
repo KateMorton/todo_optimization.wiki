@@ -170,7 +170,7 @@ function View(template) {
    this.$newTodo = qs('.new-todo');
 }
 ```
-_removeItem function_
+__removeItem function_
 * Removes list item from the display. Takes parameter _id_ as a number.
 ```
 View.prototype._removeItem = function (id) {
@@ -181,7 +181,7 @@ View.prototype._removeItem = function (id) {
   }
 };
 ```
-_clearCompletedButton function_
+__clearCompletedButton function_
 * Toggles the _clear completed_ button if list has completed items or no completed items. Takes parameters _completedCount_ as a `number` and _visible_ as a `boolean`.
 ```
 View.prototype._clearCompletedButton = function (completedCount, visible) {
@@ -189,7 +189,7 @@ View.prototype._clearCompletedButton = function (completedCount, visible) {
    this.$clearCompleted.style.display = visible ? 'block' : 'none';
 };
 ```
-_setFilter function_
+__setFilter function_
 * Highlight the filter of the current page in the display. Takes parameter _currentPage_ as a `string`. 
 ```
 View.prototype._setFilter = function (currentPage) {
@@ -197,7 +197,7 @@ View.prototype._setFilter = function (currentPage) {
    qs('.filters [href="#/' + currentPage + '"]').className = 'selected';
 };
 ```
-_elementComplete function_
+__elementComplete function_
 * Toggles the completed check box for a list item. Takes parameters _id_ as a `number` and _completed_ as a `boolean`.
 ```
 View.prototype._elementComplete = function (id, completed) {
@@ -213,7 +213,7 @@ View.prototype._elementComplete = function (id, completed) {
     qs('input', listItem).checked = completed;
 };
 ```
-_editItem function_
+__editItem function_
 * Creates an input element an appends to the list item in order to edit the list item title. Takes parameters _id_ as a `number` and _title_ as a `string`.
 ```
 View.prototype._editItem = function (id, title) {
@@ -233,7 +233,7 @@ View.prototype._editItem = function (id, title) {
    input.value = title;
 };
 ```
-_editItemDone function_
+__editItemDone function_
 * Removes the input element from the list item and appends the edited title to the list item. Takes parameters _id_ as a `number` and _title_ as a `string`.
 ```
 View.prototype._editItemDone = function (id, title) {
@@ -254,7 +254,7 @@ View.prototype._editItemDone = function (id, title) {
 };
 ```
 _render function_
-* Renders the given functions to `this` (list item view). Takes parameters _viewCmd_ as a `function` and _parameter_ as the list item. Creates a _viewCommands_ object in which the functions are bound to `this`.
+* Renders the given functions to `this` (list item view). Takes parameters _viewCmd_ as a `function` and _parameter_ as the list item. Creates a _viewCommands_ object in which the functions are bound to `this`. The _viewCmd_ parameter is used as the key in the _viewCommands_ object.
 ```
 View.prototype.render = function (viewCmd, parameter) {
    var self = this;
@@ -294,6 +294,14 @@ View.prototype.render = function (viewCmd, parameter) {
       }
    };
    viewCommands[viewCmd]();
+};
+```
+__itemId function_
+*
+```
+View.prototype._itemId = function (element) {
+   var li = $parent(element, 'li');
+   return parseInt(li.dataset.id, 10);
 };
 ```
 
