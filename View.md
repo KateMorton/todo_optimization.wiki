@@ -253,6 +253,49 @@ View.prototype._editItemDone = function (id, title) {
    });
 };
 ```
+_render function_
+* Renders the given functions to `this` (list item view). Takes parameters _viewCmd_ as a `function` and _parameter_ as the list item. Creates a _viewCommands_ object in which the functions are bound to `this`.
+```
+View.prototype.render = function (viewCmd, parameter) {
+   var self = this;
+   var viewCommands = {
+      showEntries: function () {
+         self.$todoList.innerHTML = self.template.show(parameter);
+      },
+      removeItem: function () {
+        self._removeItem(parameter);
+      },
+      updateElementCount: function () {
+        self.$todoItemCounter.innerHTML = self.template.itemCounter(parameter);
+      },
+      clearCompletedButton: function () {
+         self._clearCompletedButton(parameter.completed, parameter.visible);
+      },
+      contentBlockVisibility: function () {
+         self.$main.style.display = self.$footer.style.display = parameter.visible ? 'block' : 'none';
+      },
+      toggleAll: function () {
+         self.$toggleAll.checked = parameter.checked;
+      },
+      setFilter: function () {
+         self._setFilter(parameter);
+      },
+      clearNewTodo: function () {
+        self.$newTodo.value = '';
+      },
+      elementComplete: function () {
+        self._elementComplete(parameter.id, parameter.completed);
+      },
+      editItem: function () {
+         self._editItem(parameter.id, parameter.title);
+      },
+      editItemDone: function () {
+         self._editItemDone(parameter.id, parameter.title);
+      }
+   };
+   viewCommands[viewCmd]();
+};
+```
 
 
 
