@@ -177,7 +177,7 @@ View.prototype._removeItem = function (id) {
   var elem = qs('[data-id="' + id + '"]');
 
    if (elem) {
-   this.$todoList.removeChild(elem);
+      this.$todoList.removeChild(elem);
   }
 };
 ```
@@ -231,6 +231,26 @@ View.prototype._editItem = function (id, title) {
    listItem.appendChild(input);
    input.focus();
    input.value = title;
+};
+```
+_editItemDone function_
+* Removes the input element from the list item and appends the edited title to the list item. Takes parameters _id_ as a `number` and _title_ as a `string`.
+```
+View.prototype._editItemDone = function (id, title) {
+   var listItem = qs('[data-id="' + id + '"]');
+
+   if (!listItem) {
+     return;
+   }
+
+   var input = qs('input.edit', listItem);
+   listItem.removeChild(input);
+
+   listItem.className = listItem.className.replace('editing', '');
+
+   qsa('label', listItem).forEach(function (label) {
+      label.textContent = title;
+   });
 };
 ```
 
