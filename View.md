@@ -153,7 +153,7 @@ window.$parent = function (element, tagName) {
 ###### view.js
 ***
 _View object_
-* Using the _qs_ function from helper.js assigns selected classes to the appropriate variables. Takes parameter _template_ as an `object`.
+* Using the _qs_ function from helper.js, assigns selected static classes to the appropriate variables, plus assigns the key codes for enter and escape. Takes parameter _template_ as an `object`.
 ```
 function View(template) {
    this.template = template;
@@ -169,6 +169,69 @@ function View(template) {
    this.$toggleAll = qs('.toggle-all');
    this.$newTodo = qs('.new-todo');
 }
+```
+_removeItem function_
+* Removes list item from the display. Takes parameter _id_ as a number.
+```
+View.prototype._removeItem = function (id) {
+  var elem = qs('[data-id="' + id + '"]');
+
+   if (elem) {
+   this.$todoList.removeChild(elem);
+  }
+};
+```
+_clearCompletedButton function_
+* Toggles the _clear completed_ button if list has completed items or no completed items. Takes parameters _completedCount_ as a `number` and _visible_ as a `boolean`.
+```
+View.prototype._clearCompletedButton = function (completedCount, visible) {
+   this.$clearCompleted.innerHTML = this.template.clearCompletedButton(completedCount);
+   this.$clearCompleted.style.display = visible ? 'block' : 'none';
+};
+```
+_setFilter function_
+* Highlight the filter of the current page in the display. Takes parameter _currentPage_ as a `string`. 
+```
+View.prototype._setFilter = function (currentPage) {
+   qs('.filters .selected').className = '';
+   qs('.filters [href="#/' + currentPage + '"]').className = 'selected';
+};
+```
+_elementComplete function_
+* Toggles the completed check box for a list item. Takes parameters _id_ as a `number` and _completed_ as a `boolean`.
+```
+View.prototype._elementComplete = function (id, completed) {
+   var listItem = qs('[data-id="' + id + '"]');
+
+   if (!listItem) {
+      return;
+   }
+
+    listItem.className = completed ? 'completed' : '';
+
+    // In case it was toggled from an event and not by clicking the checkbox
+    qs('input', listItem).checked = completed;
+};
+```
+_editItem function_
+* Creates an input element an appends to the list item in order to edit the list item title. Takes parameters _id_ as a `number` and _title_ as a `string`.
+```
+View.prototype._editItem = function (id, title) {
+   var listItem = qs('[data-id="' + id + '"]');
+
+   if (!listItem) {
+      return;
+   }
+
+   listItem.className = listItem.className + ' editing';
+
+   var input = document.createElement('input');
+   input.className = 'edit';
+
+   listItem.appendChild(input);
+   input.focus();
+   input.value = title;
+};
 ```
 
 
