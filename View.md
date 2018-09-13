@@ -297,11 +297,49 @@ View.prototype.render = function (viewCmd, parameter) {
 };
 ```
 __itemId function_
-*
+* Target the parent <li> element of the list item and returns its _id_ as a `number`. Takes parameter _element_ as a `string`.
 ```
 View.prototype._itemId = function (element) {
    var li = $parent(element, 'li');
    return parseInt(li.dataset.id, 10);
+};
+```
+__bindItemEditDone function_
+* Contains event handler for list item edit function input. Calls handler function to update data item with new title value and blurs input on _Enter_ keypress. Takes parameter _handler_ as a `function`.
+```
+View.prototype._bindItemEditDone = function (handler) {
+   var self = this;
+   $delegate(self.$todoList, 'li .edit', 'blur', function () {
+      if (!this.dataset.iscanceled) {
+         handler({
+           id: self._itemId(this),
+           title: this.value
+         });
+      }
+   });
+
+   $delegate(self.$todoList, 'li .edit', 'keypress', function (event) {
+      if (event.keyCode === self.ENTER_KEY) {
+        // Remove the cursor from the input when you hit enter just like if it
+        // were a real form
+        this.blur();
+      }
+   });
+};
+```
+__bindItemEditCancel function_
+* Event handler to cancel out of edit mode if escape key is pressed. Take parameter _handler_ as a function. Calls handler function which retains original data values of list item.
+```
+View.prototype._bindItemEditCancel = function (handler) {
+   var self = this;
+   $delegate(self.$todoList, 'li .edit', 'keyup', function (event) {
+      if (event.keyCode === self.ESCAPE_KEY) {
+         this.dataset.iscanceled = true;
+	 this.blur();
+
+	  handler({id: self._itemId(this)});
+	}
+   });
 };
 ```
 
