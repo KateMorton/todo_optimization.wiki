@@ -2,7 +2,7 @@
 ###### controller.js
 ***
 _Controller Object_
-* Creates a controller `object`. Takes parameters _model_ and _view_ as `objects`.
+* Creates a controller `object`. Takes parameters _model_ and _view_ as `objects`. Binds the event handlers declared in View object to the functions set with in the Controller object.
 ```
 function Controller(model, view) {
    var self = this;
@@ -98,7 +98,7 @@ Controller.prototype.addItem = function (title) {
 };
 ```
 _editItem function_
-* Triggers the edit item mode. Takes parameter _id_ as a `number` which is passed to the _model.read()_ function, along side its `function` parameter, with parameter _data_. This function call the _view.render()_ function with `string` parameter _editItem_ and `object` parameter _{id: id, title: data[0].title}_.
+* Triggers the edit item mode. Takes parameter _id_ as a `number` which is passed to the _model.read()_ function, along side its `function` parameter, with parameter _data_. This function calls the _view.render()_ function with `string` parameter _editItem_ and `object` parameter _{id: id, title: data[0].title}_.
 ```
 Controller.prototype.editItem = function (id) {
    var self = this;
@@ -106,4 +106,31 @@ Controller.prototype.editItem = function (id) {
       self.view.render('editItem', {id: id, title: data[0].title});
    });
 };
+```
+_editItemSave_
+*
+```
+Controller.prototype.editItemSave = function (id, title) {
+   var self = this;
+
+   while (title[0] === " ") {
+      title = title.slice(1);
+   }
+
+   while (title[title.length-1] === " ") {
+      title = title.slice(0, -1);
+   }
+
+   if (title.length !== 0) {
+      self.model.update(id, {title: title}, function () {
+         self.view.render('editItemDone', {id: id, title: title});
+         });
+      } else {
+	 self.removeItem(id);
+      }
+};
+```
+__
+*
+```
 ```
