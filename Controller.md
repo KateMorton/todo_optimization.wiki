@@ -2,7 +2,7 @@
 ###### controller.js
 ***
 _Controller Object_
-* Creates a controller object. Takes parameters _model_ and _view_ as `objects`.
+* Creates a controller `object`. Takes parameters _model_ and _view_ as `objects`.
 ```
 function Controller(model, view) {
    var self = this;
@@ -78,6 +78,22 @@ Controller.prototype.showCompleted = function () {
    var self = this;
    self.model.read({ completed: true }, function (data) {
      self.view.render('showEntries', data);
+   });
+};
+```
+_addItem function_
+* Triggers an event whenever the user wants to add a new todo. Takes parameter _title_ as an `object` which is passed in to the parameter of the _model.create_ function along side a `function` parameter which calls the _view.render()_ function with its parameter set to `string`, _clearNewTodo_, and the _filter()_ function with its parameter set to `boolean` _true_.
+```
+Controller.prototype.addItem = function (title) {
+   var self = this;
+
+   if (title.trim() === '') {
+      return;
+   }
+
+   self.model.create(title, function () {
+      self.view.render('clearNewTodo');
+      self._filter(true);
    });
 };
 ```
