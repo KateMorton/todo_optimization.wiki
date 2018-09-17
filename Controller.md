@@ -82,7 +82,7 @@ Controller.prototype.showCompleted = function () {
 };
 ```
 _addItem function_
-* Triggers an event whenever the user wants to add a new todo. Takes parameter _title_ as an `object` which is passed in to the parameter of the _model.create_ function along side a `function` parameter which calls the _view.render()_ function with its parameter set to `string`, _clearNewTodo_, and the _filter()_ function with its parameter set to `boolean` _true_.
+* Triggers an event whenever the user wants to add a new todo. Takes parameter _title_ as an `object` which is passed in to the parameter of the _model.create()_ function along side a `function` parameter which calls the _view.render()_ function with its `string` parameter set to _clearNewTodo_. Also calls the _filter()_ function (detailed further down) with its parameter set to `boolean`, _true_.
 ```
 Controller.prototype.addItem = function (title) {
    var self = this;
@@ -94,6 +94,16 @@ Controller.prototype.addItem = function (title) {
    self.model.create(title, function () {
       self.view.render('clearNewTodo');
       self._filter(true);
+   });
+};
+```
+_editItem function_
+* Triggers the edit item mode. Takes parameter _id_ as a `number` which is passed to the _model.read()_ function, along side its `function` parameter, with parameter _data_. This function call the _view.render()_ function with `string` parameter _editItem_ and `object` parameter _{id: id, title: data[0].title}_.
+```
+Controller.prototype.editItem = function (id) {
+   var self = this;
+   self.model.read(id, function (data) {
+      self.view.render('editItem', {id: id, title: data[0].title});
    });
 };
 ```
