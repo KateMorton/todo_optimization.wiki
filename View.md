@@ -14,7 +14,7 @@ var htmlEscapes = {
 };
 ```
 _escapeHtmlChar function_
-* Returns the paremeter argument as it s escaped value. Takes one parameter _chr_ as a `string`.
+* Returns the paremeter argument as its escaped value. Takes one parameter _chr_ as a `string`.
 ```
 var escapeHtmlChar = function (chr) {
    return htmlEscapes[chr];
