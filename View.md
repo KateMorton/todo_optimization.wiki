@@ -342,8 +342,8 @@ View.prototype._bindItemEditCancel = function (handler) {
    });
 };
 ```
-__
-*
+_bind function_
+* Calls the relevant handler function dependent on the event actioned. Takes parameters _event_ as an `event` and _handler_ as a `function`.
 ```
 View.prototype.bind = function (event, handler) {
    var self = this;
