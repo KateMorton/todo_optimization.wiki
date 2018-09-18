@@ -194,3 +194,38 @@ Controller.prototype.removeCompletedItems = function () {
    self._filter();
 };
 ```
+_toggleComplete function_
+* Updates a list items completed state in storage based in its _id_ and its associated check box is checked or not checked. Takes parameters _id_ as a `number`, _completed_ as a `object` and _silent_ as a `boolean` or `undefined`. Calls the _model.update()_ and _view.render()_ functions using the _id_ and _completed_ parameters. If _silent_ is false the todo items are refiltered.
+```
+Controller.prototype.toggleComplete = function (id, completed, silent) {
+   var self = this;
+   self.model.update(id, { completed: completed }, function () {
+      self.view.render('elementComplete', {
+          id: id,
+          completed: completed
+      });
+   });
+
+   if (!silent) {
+     self._filter();
+   }
+};
+```
+_toggleAll function_
+* Toggles all list items completed state on or off. Takes parameter _completed_ as an `object`. Calls the _model.read()_ function using the _completed_ parameter. Loops through each list data item and calls the _toggleComplete()_ function.
+```
+Controller.prototype.toggleAll = function (completed) {
+   var self = this;
+   self.model.read({ completed: !completed }, function (data) {
+      data.forEach(function (item) {
+         self.toggleComplete(item.id, completed, true);
+      });
+   });
+
+   self._filter();
+};
+```
+__
+*
+```
+```
