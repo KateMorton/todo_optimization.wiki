@@ -195,7 +195,7 @@ Controller.prototype.removeCompletedItems = function () {
 };
 ```
 _toggleComplete function_
-* Updates a list items completed state in storage based in its _id_ and its associated check box is checked or not checked. Takes parameters _id_ as a `number`, _completed_ as a `object` and _silent_ as a `boolean` or `undefined`. Calls the _model.update()_ and _view.render()_ functions using the _id_ and _completed_ parameters. If _silent_ is false the todo items are refiltered.
+* Updates a list items completed state in storage based on its _id_ and whether its associated check box is checked or not checked. Takes parameters _id_ as a `number`, _completed_ as a `object` and _silent_ as a `boolean` or `undefined`. Calls the _model.update()_ and _view.render()_ functions using the _id_ and _completed_ parameters. If _silent_ is false the todo items are refiltered.
 ```
 Controller.prototype.toggleComplete = function (id, completed, silent) {
    var self = this;
