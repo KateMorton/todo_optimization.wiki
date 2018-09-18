@@ -225,7 +225,56 @@ Controller.prototype.toggleAll = function (completed) {
    self._filter();
 };
 ```
-__
-*
+__updateCount function_
+* Updates the elements of the DOM which change when the number of remaining todos changes. Calls the _model.getCount_ and the _view.render_ functions.
 ```
+Controller.prototype._updateCount = function () {
+   var self = this;
+   self.model.getCount(function (todos) {
+      self.view.render('updateElementCount', todos.active);
+      self.view.render('clearCompletedButton', {
+         completed: todos.completed,
+         visible: todos.completed > 0
+      });
+
+    self.view.render('toggleAll', {checked: todos.completed === todos.total});
+       self.view.render('contentBlockVisibility', {visible: todos.total > 0});
+    });
+};
+```
+__filter function_
+* Re-filters the todo items based on the active route. Takes parameter _force_ as a `boolean` or `undefined`. Calls the _updateCount()_ function and the _show()_ function based on the current active route.
+```
+Controller.prototype._filter = function (force) {
+   var activeRoute = this._activeRoute.charAt(0).toUpperCase() + this._activeRoute.substr(1);
+
+   // Update the elements on the page, which change with each completed todo
+   this._updateCount();
+
+   // If the last active route isn't "All", or we're switching routes, we
+   // re-create the todo item elements, calling:
+   // this.show[All|Active|Completed]();
+   if (force || this._lastActiveRoute !== 'All' || this._lastActiveRoute !== activeRoute) {
+      this['show' + activeRoute]();
+   }
+
+   this._lastActiveRoute = activeRoute;
+};
+```
+__updateFilterState function_
+* Updates which filter is highlighted based on the current page. Takes parameter _currentPage_ as a `string`. Calls the __filter()_ function and the _view.render()_ function.
+```
+Controller.prototype._updateFilterState = function (currentPage) {
+   // Store a reference to the active route, allowing us to re-filter todo
+   // items as they are marked complete or incomplete.
+   this._activeRoute = currentPage;
+
+   if (currentPage === '') {
+      this._activeRoute = 'All';
+   }
+
+   this._filter();
+
+   this.view.render('setFilter', currentPage);
+};
 ```
