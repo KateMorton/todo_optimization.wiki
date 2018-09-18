@@ -222,3 +222,5 @@ Model.prototype.getCount = function (callback) {
    });
 }
 ```
+
+### Next : [View](https://github.com/KateMorton/todo_optimization/wiki/View)
