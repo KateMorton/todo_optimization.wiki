@@ -130,7 +130,67 @@ Controller.prototype.editItemSave = function (id, title) {
       }
 };
 ```
-__
-*
+_editItemSave function_
+* Completes the list item editing. Takes parameters _id_ and _title_ which are passed on to the _model.update()_ function, which in turn is passed on to the _view.render()_ function.
 ```
+Controller.prototype.editItemSave = function (id, title) {
+   var self = this;
+
+   while (title[0] === " ") {
+      title = title.slice(1);
+   }
+
+   while (title[title.length-1] === " ") {
+      title = title.slice(0, -1);
+   }
+
+   if (title.length !== 0) {
+      self.model.update(id, {title: title}, function () {
+         self.view.render('editItemDone', {id: id, title: title});
+      });
+   } else {
+      self.removeItem(id);
+   }
+};
+```
+_editItemCancel function_
+* Cancels the list item editing mode and returns the data to its original state. Takes parameter _id_ which is passed to the _model.read()_ function and in turn passed to the _view.render()_ function.
+```
+Controller.prototype.editItemCancel = function (id) {
+   var self = this;
+   self.model.read(id, function (data) {
+      self.view.render('editItemDone', {id: id, title: data[0].title});
+   });
+};
+```
+_removeItem function_
+* Remove a list item from storage and the view based on its _id_. Calls the _model.read()_ function, takes parameter _id_ which is passed to the _model.remove()_ function and in turn to the _view.render()_ function.
+```
+Controller.prototype.removeItem = function (id) {
+   var self = this;
+   var items;
+   self.model.read(function(data) {
+      items = data;
+   });
+
+   self.model.remove(id, function () {
+      self.view.render('removeItem', id);
+   });
+
+   self._filter();
+};
+```
+_removeCompletedItems_
+* Removes all completed items from the storage and the DOM. Calls the _model.read()_ function, which in turn calls the _removeItem()_ function.
+```
+Controller.prototype.removeCompletedItems = function () {
+   var self = this;
+   self.model.read({ completed: true }, function (data) {
+     data.forEach(function (item) {
+        self.removeItem(item.id);
+     });
+   });
+
+   self._filter();
+};
 ```
