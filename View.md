@@ -388,6 +388,7 @@ View.prototype.bind = function (event, handler) {
      }
 };
 ```
+### Next: [Controller](https://github.com/KateMorton/todo_optimization/wiki/Controller)
 
 
 
