@@ -13,7 +13,7 @@ function Todo(name) {
 }
 ```
 _todo_
-* Declares a new Todo object with the name, _todos-vanillajs_.
+* Declares a new `Todo` object with the name, _todos-vanillajs_.
 ```
 var todo = new Todo('todos-vanillajs');
 ```
