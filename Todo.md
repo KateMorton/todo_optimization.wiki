@@ -2,7 +2,7 @@
 ###### app.js
 ***
 _Todo object_
-* Creates a new Todo list object prototype. Takes parameter _name_ as a `string`.
+* Creates a new Todo list object prototype but declaring new `Storage`, `Model`, `Template`, `View` and `Controller` objects. Takes parameter _name_ as a `string`.
 ```
 function Todo(name) {
    this.storage = new app.Store(name);
