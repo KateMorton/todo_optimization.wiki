@@ -278,3 +278,4 @@ Controller.prototype._updateFilterState = function (currentPage) {
    this.view.render('setFilter', currentPage);
 };
 ```
+### Next: [App](https://github.com/KateMorton/todo_optimization/wiki/App) 
