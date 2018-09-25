@@ -33,7 +33,7 @@ var escape = function (string) {
 };
 ```
 _Template object_
-* Sets up the default template to display the list items, with a delete button. Each list item has a `data-id` attribute, a `class` to set display based on whether the item is completed or not and a `check-box` to toggle between completed and not completed.
+* Sets up the default template to display the list items, along with a delete button. Each list item has a `data-id` attribute, a `class` to set display based on whether the item is completed or not and a `check-box` to toggle between completed and not completed.
 ```
 function Template() {
    this.defaultTemplate
@@ -85,7 +85,7 @@ Template.prototype.itemCounter = function (activeTodos) {
 };
 ```
 _clearCompletedButton_
-* Update text with in the _clear completed button_. Sets text to _cLear completed_ if there are one or more completed todos or sets text to and empty string if no todo are completed. Takes parameter _completedTodos_ as a `type` and returns a `string`.
+* Update text with-in the _clear completed button_. Sets text to _clear completed_ if there are one or more completed todos or sets text to and empty string if no todos are completed. Takes parameter _completedTodos_ as a `type` and returns a `string`.
 ```
 Template.prototype.clearCompletedButton = function (completedTodos) {
    if (completedTodos > 0) {
