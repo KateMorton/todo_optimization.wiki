@@ -109,7 +109,7 @@ Store.prototype.save = function (updateData, callback, id) {
 };
 ```
 _remove function_
-* remove and item from store based on its id. Takes paramters _id_ as a `number` and _callback_ as a `function`.
+* remove an item from store based on its id. Takes paramters _id_ as a `number` and _callback_ as a `function`.
 ```
 Store.prototype.remove = function (id, callback) {
    var data = JSON.parse(localStorage[this._dbName]);
@@ -140,7 +140,7 @@ Store.prototype.drop = function (callback) {
 
 
 _Model Object_
-* create a new model object and link with storage. Takes one parameter _storage_ as an `object.
+* create a new model object and links with storage. Takes one parameter _storage_ as an `object.
 ```
 function Model(storage) {
    this.storage = storage;
@@ -202,7 +202,7 @@ Model.prototype.removeAll = function (callback) {
 };
 ```
 _get_count function_
-* Returns a count of all the list items. Takes parameter _callback_ as a function. Call the `storage.findAll()` function.
+* Returns a count of all the list items. Takes parameter _callback_ as a function. Calls the `storage.findAll()` function.
 ```
 Model.prototype.getCount = function (callback) {
    var todos = {
